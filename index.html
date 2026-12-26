@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PuffyPenguin – Spiele &amp; Webentwicklung</title>
+    <title>PuffyPenguin – Spiele für Handy und PC</title>
     <meta
       name="description"
-      content="Das Portfolio von PuffyPenguin. Entdecke kleine Browsergames und spiele direkt auf dem Handy oder am Computer."
+      content="Das Portfolio von PuffyPenguin. Spiele Würfelabend mit Freunden und Familie direkt im Browser auf dem Handy oder PC."
     />
     <link rel="icon" href="assets/icon.svg" />
     <link rel="stylesheet" href="style.css" />
@@ -34,7 +34,8 @@
         ><img src="assets/icon.svg" alt="" />PuffyPenguin</a
       >
       <nav>
-        <a href="#start" class="active">Start</a><a href="#projekte">Projekte</a
+        <a href="#start" class="active">Start</a
+        ><a href="#browserspiele">Browserspiele</a
         ><a href="#ueber">Über mich</a>
       </nav>
       <div class="tools">
@@ -57,12 +58,11 @@
           <div class="hello">Hey, ich bin</div>
           <h1>PuffyPenguin<span>.</span></h1>
           <p>
-            Ich entwickle Spiele und interaktive Webprojekte mit viel Liebe zum
-            Detail.
+            Ich entwickle Spiele für Handy und PC mit viel Liebe zum Detail.
           </p>
           <div class="buttons">
-            <a class="pill primary" href="#projekte"
-              >Projekte ansehen
+            <a class="pill primary" href="#browserspiele"
+              >Browserspiele
               <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg
             ></a>
             <a class="pill outline" href="https://github.com/PuffyPenguinDev"
@@ -76,33 +76,31 @@
           alt="Pinguin mit orangefarbenen Kopfhörern am Laptop"
         />
       </section>
-      <section id="projekte">
-        <div class="row">
-          <h2>Meine Projekte<span>.</span></h2>
-          <div class="views">
-            <button aria-label="Rasteransicht" aria-pressed="true">
-              <svg viewBox="0 0 24 24">
-                <rect x="3" y="3" width="7" height="7" rx="1" />
-                <rect x="14" y="3" width="7" height="7" rx="1" />
-                <rect x="3" y="14" width="7" height="7" rx="1" />
-                <rect x="14" y="14" width="7" height="7" rx="1" />
-              </svg></button
-            ><button aria-label="Listenansicht" aria-pressed="false">
-              <svg viewBox="0 0 24 24">
-                <path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3" />
-              </svg>
-            </button>
+      <section id="browserspiele">
+        <h2>Browserspiele<span>.</span></h2>
+        <a class="game" href="wuerfelabend/">
+          <div class="art"><img src="assets/dice.svg" alt="" /></div>
+          <div class="summary">
+            <h3>Würfelabend</h3>
+            <p>2–6 Personen · Gemeinsam an einem Gerät</p>
+            <p>
+              Würfelt reihum, haltet passende Würfel fest und sammelt Punkte.
+              Wer liegt nach 14 Runden vorn?
+            </p>
           </div>
-        </div>
-        <div class="cards"></div>
+          <span class="pill primary"
+            >Jetzt spielen
+            <svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7" /></svg
+          ></span>
+        </a>
       </section>
       <section id="ueber">
         <h2>Über mich<span>.</span></h2>
         <p>
-          Unter dem Namen PuffyPenguin entwickle ich kleine Spiele für den
-          Browser. Mich interessiert, wie aus einer einfachen Idee wie einem
-          Sprung, einem Muster oder einem Wettlauf gegen die Zeit ein Spiel
-          wird.
+          Als PuffyPenguin entwickle ich Spiele für Handy und PC. Besonders gern
+          tüftle ich an kleinen Entscheidungen, die eine Runde spannend machen.
+          Bei Würfelabend zum Beispiel überlegst du bei jedem Wurf, welche
+          Würfel du behältst und wann du noch einmal alles riskierst.
         </p>
         <button class="pill contact">
           Kontakt aufnehmen <svg><use href="#arrow" /></svg>

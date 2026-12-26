@@ -1,0 +1,479 @@
+<!doctype html>
+<html lang="de">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  /><link rel="icon" href="../assets/icon.svg" /><title>
+    Würfelabend – Familienspiel
+  </title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      color: #102952;
+      font-family: Nunito, "Trebuchet MS", Arial, sans-serif;
+      font-weight: 700;
+      background: #0645ab;
+      min-height: 100svh;
+    }
+    body:before,
+    body:after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background: radial-gradient(
+        ellipse at 50% 34%,
+        #208afa 0%,
+        #0861db 43%,
+        #003493 100%
+      );
+    }
+    body:after {
+      background: repeating-conic-gradient(
+        from 6deg at 50% 36%,
+        #ffffff0a 0 11deg,
+        transparent 11deg 23deg
+      );
+      mask-image: radial-gradient(ellipse, #000, transparent 84%);
+    }
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+    }
+    button {
+      cursor: pointer;
+      border: none;
+      background: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      transition:
+        filter 0.15s,
+        transform 0.15s;
+      touch-action: manipulation;
+    }
+    button:hover:enabled {
+      filter: brightness(0.95);
+    }
+    button:active:enabled {
+      transform: translateY(2px);
+    }
+    button:disabled {
+      opacity: 0.55;
+      cursor: default;
+    }
+    svg {
+      vertical-align: middle;
+      flex-shrink: 0;
+    }
+    nav {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 24px 3%;
+      position: absolute;
+      width: 100%;
+      top: 0;
+    }
+    nav button,
+    .glass {
+      border: 1px solid #ffffff50;
+      background: #00379155;
+      border-radius: 30px;
+      color: white;
+      height: 44px;
+      padding: 0 18px;
+      font-size: 15px;
+    }
+    #sound {
+      width: 44px;
+      padding: 0;
+    }
+    main {
+      width: min(460px, 92%);
+      margin: auto;
+      text-align: center;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 48px 0 36px;
+    }
+    .hero {
+      width: 100%;
+      margin: 0 auto 24px;
+      color: white;
+    }
+    .art {
+      width: 86%;
+      max-height: 174px;
+      overflow: visible;
+    }
+    .word {
+      font:
+        1000 italic clamp(40px, 11.8vw, 64px)/1 Arial,
+        sans-serif;
+      letter-spacing: 0.005em;
+      transform: rotate(-5deg);
+      -webkit-text-stroke: 0.021em white;
+      text-shadow:
+        0 5px #062974,
+        0 8px 8px #00267799;
+      margin: -10px 0 0;
+    }
+    .swash {
+      width: 73%;
+      margin: 0 auto;
+      display: block;
+      transform: rotate(-4deg);
+    }
+    .panel,
+    dialog {
+      background: #fff;
+      border-radius: 26px;
+      box-shadow:
+        0 6px #bdd9fa,
+        0 10px 0 #003285,
+        0 22px 40px #00266e66;
+      padding: 26px;
+      text-align: left;
+    }
+    h2,
+    h3,
+    p {
+      margin: 0;
+    }
+    h2 {
+      font-size: 23px;
+      letter-spacing: -0.7px;
+      font-weight: 900;
+    }
+    header,
+    .row,
+    .between {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    header {
+      margin-bottom: 18px;
+    }
+    .count {
+      font-size: 14px;
+      color: #245bb1;
+      background: #eaf3ff;
+      padding: 6px 12px;
+      border-radius: 25px;
+    }
+    .row {
+      margin-bottom: 10px;
+      background: #f2f7ff;
+      border: 2px solid #dfeafa;
+      padding: 7px 10px;
+      border-radius: 15px;
+    }
+    .row:focus-within {
+      border-color: #468bef;
+    }
+    .row input {
+      outline: none;
+      font-size: 17px;
+      width: 0;
+      flex: 1;
+      background: none;
+      border: 0;
+      padding: 6px 0;
+    }
+    .avatar {
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+    .remove {
+      color: #647ba0;
+      width: 32px;
+      height: 38px;
+    }
+    .add,
+    .primary {
+      width: 100%;
+      border-radius: 15px;
+      height: 51px;
+      color: #105ec9;
+      border: 2px dashed #aecdf5;
+      margin: 2px 0 0;
+    }
+    .primary {
+      background: linear-gradient(#ffdf47, #ffc31a);
+      box-shadow:
+        0 5px #e99608,
+        0 7px 9px #a9660029;
+      border: none;
+      color: #10295a;
+      font-weight: 900;
+      font-size: 20px;
+      margin: 20px 0 5px;
+      height: 57px;
+      letter-spacing: -0.4px;
+    }
+    .foot {
+      color: #eaf5ff;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      align-items: center;
+      font-size: 14px;
+      margin-top: 30px;
+    }
+    dialog {
+      border: none;
+      width: min(440px, 93%);
+      color: inherit;
+      max-height: 85svh;
+    }
+    dialog::backdrop {
+      background: #00184aaa;
+      backdrop-filter: blur(4px);
+    }
+    dialog p {
+      font-size: 16px;
+      line-height: 1.55;
+      font-weight: 500;
+      margin: 12px 0;
+    }
+    dialog button {
+      min-height: 38px;
+    }
+    .link {
+      width: 100%;
+      margin-top: 12px;
+      color: #155ecb;
+    }
+    .play {
+      width: min(940px, 94%);
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      align-items: start;
+      gap: 22px;
+      padding-top: 95px;
+      min-height: auto;
+    }
+    .tray {
+      color: white;
+      position: sticky;
+      top: 18px;
+      padding: 24px 0;
+    }
+    .tray h2 {
+      font-size: 30px;
+      margin: 12px auto;
+      overflow-wrap: anywhere;
+    }
+    .dice {
+      display: flex;
+      gap: 3%;
+      margin: 28px 0 16px;
+    }
+    .die {
+      padding: 0;
+      flex: 1;
+      aspect-ratio: 1;
+      background: linear-gradient(#fff, #fff6df);
+      border-radius: 20%;
+      box-shadow:
+        0 5px #cdd0d9,
+        0 9px 10px #00245888;
+      position: relative;
+    }
+    .held {
+      outline: 4px solid #ffce23;
+      transform: translateY(-9px);
+    }
+    .held:after {
+      content: "✓";
+      position: absolute;
+      top: -11px;
+      right: -6px;
+      background: #ffcd24;
+      color: #142453;
+      border-radius: 100%;
+      width: 22px;
+      height: 22px;
+    }
+    .die svg {
+      width: 90%;
+    }
+    .tray .primary {
+      margin: 20px 0 30px;
+    }
+    .score {
+      display: flex;
+      width: 100%;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 6px;
+      border-bottom: 1px solid #e1e9f4;
+      text-align: left;
+      font-size: 15px;
+    }
+    .score span {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .score b {
+      color: #1261cf;
+      background: #eaf4ff;
+      padding: 4px 10px;
+      border-radius: 9px;
+    }
+    .score:disabled {
+      opacity: 1;
+    }
+    .done {
+      color: #718096;
+    }
+    .score:enabled:hover {
+      background: #eff7ff;
+    }
+    .bonus {
+      font-size: 14px;
+      padding: 11px 6px;
+      background: #fff3c9;
+    }
+    .mini {
+      background: #1464cb;
+      color: white;
+      border-radius: 5px;
+      width: 23px;
+    }
+    .rank {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 0;
+      border-bottom: 1px solid #deebff;
+    }
+    .rank span {
+      flex: 1;
+      overflow-wrap: anywhere;
+    }
+    .shake {
+      animation: roll 0.32s ease-out;
+    }
+    @keyframes roll {
+      50% {
+        transform: translateY(-18px) rotate(25deg);
+      }
+    }
+    @media (max-width: 740px) {
+      nav {
+        padding: 12px 4%;
+      }
+      nav button {
+        height: 39px;
+      }
+      main {
+        padding-top: 68px;
+      }
+      .panel {
+        padding: 20px;
+      }
+      .play {
+        display: block;
+        padding-top: 60px;
+      }
+      .tray {
+        top: 0;
+        background: #095bcf;
+        border-radius: 20px;
+        padding: 12px 14px;
+        z-index: 1;
+        margin-bottom: 12px;
+        box-shadow: 0 7px 16px #02347744;
+      }
+      .tray h2 {
+        font-size: 22px;
+        margin: 6px;
+      }
+      .dice {
+        max-width: 360px;
+        margin: 18px auto 12px;
+      }
+      .tray .primary {
+        height: 43px;
+        margin: 10px auto 8px;
+      }
+      .tray .glass {
+        height: 34px;
+        font-size: 13px;
+      }
+      .tray p {
+        font-size: 14px;
+      }
+      .hero {
+        margin-bottom: 14px;
+      }
+      .art {
+        max-height: 135px;
+      }
+      .foot {
+        margin-top: 24px;
+      }
+      .row {
+        gap: 8px;
+      }
+      .tray .avatar {
+        width: 32px;
+        height: 32px;
+      }
+    }
+    @media (max-height: 600px) {
+      .tray {
+        position: static;
+      }
+      .art {
+        max-height: 96px;
+      }
+    }
+    .die:disabled {
+      opacity: 1;
+    }
+    .score {
+      min-height: 45px;
+    }
+    .die {
+      min-width: 0;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .shake {
+        animation: none;
+      }
+    }
+    nav a {
+      align-self: center;
+      color: white;
+      margin-right: auto;
+      text-decoration: none;
+      padding: 10px 0;
+    }
+    nav a:hover {
+      text-decoration: underline;
+    }
+  </style>
+  <nav>
+    <a href="../#browserspiele">← Zurück</a
+    ><button id="sound" aria-label="Ton"></button><button id="rules"></button>
+  </nav>
+  <main></main>
+  <dialog></dialog>
+  <script src="game.js"></script>
+</html>

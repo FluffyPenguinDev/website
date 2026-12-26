@@ -49,8 +49,6 @@ footer,
 .tools,
 nav,
 .buttons,
-.row,
-.views,
 .pill,
 button,
 .hello {
@@ -58,8 +56,7 @@ button,
   align-items: center;
 }
 header,
-footer,
-.row {
+footer {
   justify-content: space-between;
 }
 header {
@@ -124,8 +121,7 @@ nav a {
 }
 #theme,
 #menu,
-#close,
-.views button {
+#close {
   width: 42px;
   height: 42px;
   border-radius: 50%;
@@ -153,7 +149,7 @@ footer a:hover,
   transition: transform 0.2s;
 }
 .pill:hover,
-.project:hover {
+.game:hover .pill {
   transform: translateY(-4px);
 }
 .contact svg {
@@ -235,86 +231,6 @@ p {
 h2 {
   font-size: clamp(32px, 3.3vw, 46px);
 }
-.views {
-  gap: 4px;
-}
-.views button {
-  color: var(--text);
-}
-.views [aria-pressed="true"] {
-  background: var(--ink);
-  color: var(--bg);
-}
-.views svg {
-  width: 19px;
-}
-.cards {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 24px;
-  margin-top: 30px;
-}
-.project {
-  background: var(--card);
-  border-radius: 23px;
-  overflow: hidden;
-  text-align: left;
-  position: relative;
-  display: block;
-  transition: transform 0.2s;
-  box-shadow: 0 0 0 1px var(--border);
-}
-.project img {
-  width: 100%;
-  display: block;
-}
-.project i {
-  display: grid;
-  place-items: center;
-  position: absolute;
-  right: 16px;
-  top: 16px;
-  background: #fffc;
-  color: #171719;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-}
-.details {
-  padding: 21px 24px 24px;
-  display: block;
-}
-.details strong {
-  display: block;
-  font: 700 25px Outfit;
-  letter-spacing: -0.7px;
-  margin: 6px 0;
-}
-.details small {
-  font-weight: 800;
-  color: var(--text);
-}
-.details b {
-  font-size: 14px;
-  color: var(--text);
-  font-weight: 550;
-}
-.list {
-  grid-template-columns: 1fr;
-}
-.list .project {
-  display: flex;
-  justify-content: flex-start;
-  padding-right: 60px;
-}
-.list img {
-  width: 24%;
-}
-.list i {
-  top: calc(50% - 19px);
-  background: var(--bg);
-  color: var(--ink);
-}
 section {
   scroll-margin: 32px;
 }
@@ -359,31 +275,6 @@ dialog h2 {
   width: 100%;
   margin-top: 8px;
 }
-.board {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 7px;
-  margin: 14px auto;
-  max-width: min(100%, 45vh);
-}
-.tile {
-  aspect-ratio: 1;
-  border-radius: 12px;
-  background: #6757b0;
-  font-size: 25px;
-  color: white;
-}
-.tile.lit {
-  background: #ff922b;
-  color: #171719;
-}
-canvas {
-  display: block;
-  width: 100%;
-  border-radius: 14px;
-  margin: 16px 0;
-  touch-action: none;
-}
 @media (max-width: 940px) {
   header,
   main,
@@ -400,12 +291,6 @@ canvas {
     padding: 0 19px;
     font-size: 14px;
     height: 49px;
-  }
-  .cards {
-    gap: 14px;
-  }
-  .details {
-    padding: 16px;
   }
   .tools {
     gap: 6px;
@@ -476,28 +361,6 @@ canvas {
     width: min(89%, 385px);
     margin: 26px auto 0;
   }
-  .cards {
-    grid-template-columns: 1fr;
-    gap: 24px;
-    margin-top: 22px;
-  }
-  .list .project {
-    padding: 10px;
-  }
-  .list img {
-    width: 33%;
-    border-radius: 12px;
-  }
-  .list i,
-  .list b {
-    display: none;
-  }
-  .list .details {
-    padding: 8px 12px;
-  }
-  .list strong {
-    font-size: 20px;
-  }
   #ueber {
     margin: 50px auto;
     padding-top: 45px;
@@ -507,10 +370,6 @@ canvas {
   }
   dialog {
     padding: 24px;
-  }
-  .views button {
-    width: 36px;
-    height: 36px;
   }
 }
 @media (max-width: 385px) {
@@ -536,9 +395,87 @@ canvas {
     transition: none !important;
   }
 }
-.tile {
-  font-family: system-ui, sans-serif;
+
+.game {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+  margin-top: 30px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  overflow: hidden;
+  padding-right: 3%;
 }
-.tile:not(.lit) {
-  color: #fff3ce;
+.art {
+  flex: 0 0 30%;
+  align-self: stretch;
+  display: grid;
+  place-items: center;
+  min-height: 230px;
+  background:
+    repeating-conic-gradient(
+      from 6deg,
+      #ffffff0b 0 11deg,
+      transparent 11deg 23deg
+    ),
+    radial-gradient(#208afa, #0645ab);
+}
+.art img {
+  width: 88%;
+  max-width: 330px;
+}
+.summary {
+  padding: 25px 0;
+}
+.summary h3 {
+  font-size: 32px;
+}
+.summary p {
+  margin: 12px 0 0;
+}
+.summary p:first-of-type {
+  font-size: 14px;
+  font-weight: 800;
+}
+.game .pill {
+  flex-shrink: 0;
+}
+@media (max-width: 940px) {
+  .game {
+    display: grid;
+    grid-template-columns: 32% auto;
+    gap: 16px 24px;
+    padding-bottom: 24px;
+  }
+  .art {
+    grid-row: span 2;
+    margin-bottom: -24px;
+  }
+  .summary {
+    padding-bottom: 0;
+  }
+  .game .pill {
+    justify-self: start;
+  }
+}
+@media (max-width: 760px) {
+  .game {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    padding: 0 0 24px;
+    gap: 20px;
+  }
+  .art {
+    margin: 0;
+    min-height: 180px;
+    padding: 20px;
+  }
+  .summary {
+    padding: 0 22px;
+  }
+  .game .pill {
+    margin-left: 22px;
+  }
 }
