@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PuffyPenguin – Spiele &amp; Webentwicklung</title>
+    <meta
+      name="description"
+      content="Das Portfolio von PuffyPenguin. Entdecke kleine Browsergames und spiele direkt auf dem Handy oder am Computer."
+    />
+    <link rel="icon" href="assets/icon.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body id="start">
+    <svg
+      aria-hidden="true"
+      style="display: none"
+      xmlns="http://www.w3.org/2000/svg"
+    >
+      <symbol id="arrow" viewBox="0 0 24 24">
+        <path d="M5 19 19 5M6 5h13v13" />
+      </symbol>
+      <symbol id="git" viewBox="0 0 24 24">
+        <path
+          stroke="none"
+          fill="currentColor"
+          d="M12 .7a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.55v-2.14c-3.21.7-3.89-1.36-3.89-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.16-1.18 3.16-1.18.64 1.59.24 2.76.12 3.05a4.46 4.46 0 0 1 1.19 3.1c0 4.42-2.7 5.4-5.27 5.69.42.36.79 1.06.79 2.14v3.14c0 .3.21.66.8.55A11.5 11.5 0 0 0 12 .7Z"
+        />
+      </symbol>
+    </svg>
+    <header>
+      <a class="brand" href="#start"
+        ><img src="assets/icon.svg" alt="" />PuffyPenguin</a
+      >
+      <nav>
+        <a href="#start" class="active">Start</a><a href="#projekte">Projekte</a
+        ><a href="#ueber">Über mich</a>
+      </nav>
+      <div class="tools">
+        <button id="theme" aria-label="Dunkelmodus" aria-pressed="false">
+          <svg viewBox="0 0 24 24">
+            <path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z" />
+          </svg>
+        </button>
+        <button class="pill contact">
+          Kontakt <svg><use href="#arrow" /></svg>
+        </button>
+        <button id="menu" aria-expanded="false" aria-label="Menü">
+          <svg viewBox="0 0 24 24"><path d="M3 7h18M3 17h18" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="intro">
+          <div class="hello">Hey, ich bin</div>
+          <h1>PuffyPenguin<span>.</span></h1>
+          <p>
+            Ich entwickle Spiele und interaktive Webprojekte mit viel Liebe zum
+            Detail.
+          </p>
+          <div class="buttons">
+            <a class="pill primary" href="#projekte"
+              >Projekte ansehen
+              <svg viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7" /></svg
+            ></a>
+            <a class="pill outline" href="https://github.com/PuffyPenguinDev"
+              ><svg><use href="#git" /></svg>GitHub</a
+            >
+          </div>
+        </div>
+        <img
+          class="hero-art"
+          src="assets/penguin.svg"
+          alt="Pinguin mit orangefarbenen Kopfhörern am Laptop"
+        />
+      </section>
+      <section id="projekte">
+        <div class="row">
+          <h2>Meine Projekte<span>.</span></h2>
+          <div class="views">
+            <button aria-label="Rasteransicht" aria-pressed="true">
+              <svg viewBox="0 0 24 24">
+                <rect x="3" y="3" width="7" height="7" rx="1" />
+                <rect x="14" y="3" width="7" height="7" rx="1" />
+                <rect x="3" y="14" width="7" height="7" rx="1" />
+                <rect x="14" y="14" width="7" height="7" rx="1" />
+              </svg></button
+            ><button aria-label="Listenansicht" aria-pressed="false">
+              <svg viewBox="0 0 24 24">
+                <path d="M8 5h13M8 12h13M8 19h13M3 5h.3M3 12h.3M3 19h.3" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="cards"></div>
+      </section>
+      <section id="ueber">
+        <h2>Über mich<span>.</span></h2>
+        <p>
+          Unter dem Namen PuffyPenguin entwickle ich kleine Spiele für den
+          Browser. Mich interessiert, wie aus einer einfachen Idee wie einem
+          Sprung, einem Muster oder einem Wettlauf gegen die Zeit ein Spiel
+          wird.
+        </p>
+        <button class="pill contact">
+          Kontakt aufnehmen <svg><use href="#arrow" /></svg>
+        </button>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="#start"
+        ><img src="assets/icon.svg" alt="" />PuffyPenguin</a
+      ><a href="#start">Nach oben ↑</a>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button id="close" aria-label="Schließen">
+        <svg viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5" /></svg>
+      </button>
+      <h2 id="title"></h2>
+      <p id="description"></p>
+      <div id="content"></div>
+    </dialog>
+  </body>
+</html>
