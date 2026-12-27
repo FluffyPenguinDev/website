@@ -64,6 +64,6 @@ all(".contact").forEach(
         "Fragen, Ideen oder Feedback? Schreib mir auf GitHub. Ein Issue ist öffentlich sichtbar. Bitte teile dort keine privaten Daten.",
       );
       content.innerHTML =
-        '<a class="pill primary" href="https://github.com/PuffyPenguinDev/website/issues/new">Öffentliches Issue erstellen ↗</a><a href="https://github.com/PuffyPenguinDev" class="pill outline">GitHub-Profil ↗</a>';
+        '<a class="pill primary" href="https://github.com/FluffyPenguinDev/website/issues/new">Öffentliches Issue erstellen ↗</a><a href="https://github.com/FluffyPenguinDev" class="pill outline">GitHub-Profil ↗</a>';
     }),
 );
